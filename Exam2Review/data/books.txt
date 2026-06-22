@@ -1,0 +1,16 @@
+# books title, author, year as TAB! delimiter (author field contains commas)
+Up from Slavery	Washington, Booker T.	1901
+Narrative of the Life of Frederick Douglass	Douglass, Frederick	1845
+The Road to Serfdom	Hayek, Friedrich	1943
+Wuthering Heights	Brontë, Emily	1847
+The Lord of the Rings	Tolkien, J.R.R.	1954
+The Gulag Archipelago	Solzhenitsyn, Aleksandr	1973
+The Waste Land	Eliot, T.S.	1922
+Poems	Poe, Edgar Allan	1845
+Fahrenheit 451	Bradbury, Ray	1954
+The Right Stuff	Wolfe, Thomas	1979
+Perelandra	Lewis, Clive	1943
+Pride and Prejudice	Austen, Jane	1813
+The Complete Stories	O'Connor, Flannery	1971
+The Moon is a Harsh Mistress	Heinlein, Robert	1966
+Animal Farm	Orwell, George	1945

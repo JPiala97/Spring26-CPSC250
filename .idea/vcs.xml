@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/class/w1-hello-world-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/class/w2-150-review-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/class/w3-lists-review-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/class/w4-text-io-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/class/w5-classes-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/class/w6-inheritance-polymorphism-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/labs/lab01-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/labs/lab02-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/labs/lab03-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/labs/lab04-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/labs/lab05-s26" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/labs/lab06-s26" vcs="Git" />
+  </component>
+</project>
