@@ -1,0 +1,9 @@
+shopping:
+        script:
+                - PYTHONPATH=. python3 src/shopping.py
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST

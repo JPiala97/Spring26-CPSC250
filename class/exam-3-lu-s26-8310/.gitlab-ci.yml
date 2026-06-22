@@ -1,0 +1,58 @@
+test_program1:
+        variables:
+                UNITTEST: "test1/test_program1.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+
+test_program2:
+        variables:
+                UNITTEST: "test2/test_program2.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+
+
+variables:
+    WEBCATCOURSE: "CPSC 250"
+    WEBCATTARGET: "exam-3"
+    SEMESTER:     "s26"
+
+webcat-upload-program1:
+    variables:
+        PROGRAM:      "1"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'cat login.txt'
+        - 'python3 webcat-exam-submitter.py "$WEBCATCOURSE/$WEBCATTARGET-$PROGRAM-$SEMESTER" $PROGRAM'
+
+webcat-upload-program2:
+    variables:
+        PROGRAM:      "2"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'cat login.txt'
+        - 'python3 webcat-exam-submitter.py "$WEBCATCOURSE/$WEBCATTARGET-$PROGRAM-$SEMESTER" $PROGRAM'
+

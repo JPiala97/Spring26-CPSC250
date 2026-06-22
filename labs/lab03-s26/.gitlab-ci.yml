@@ -1,0 +1,76 @@
+string_methods:
+        variables:
+                UNITTEST: "tests/test_string_methods.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+grocery_stock:
+        variables:
+                UNITTEST: "tests/test_grocery_stock.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+grocery_shop_total:
+        variables:
+                UNITTEST: "tests/test_grocery_shop_total.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+grocery_shop_out_of_stock:
+        variables:
+                UNITTEST: "tests/test_grocery_shop_out_of_stock.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+grocery_shop_receipt:
+        variables:
+                UNITTEST: "tests/test_grocery_shop_receipt.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+grading:
+        variables:
+                UNITTEST: "grading/grader.py"
+        script:
+            - PYTHONPATH=. python3 $UNITTEST $GITLAB_USER_LOGIN $CI_PROJECT_NAMESPACE $CI_PROJECT_NAME $CI_COMMIT_SHORT_SHA $CI_COMMIT_TIMESTAMP $CI_PIPELINE_CREATED_AT $CI_COMMIT_AUTHOR
+        timeout:
+                30s
+
+
+webcat-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 2500"
+        WEBCATTARGET: "lab03-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

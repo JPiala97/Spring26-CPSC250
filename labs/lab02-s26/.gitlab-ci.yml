@@ -1,0 +1,62 @@
+string_methods:
+        variables:
+                UNITTEST: "tests/test_string_methods.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout: 30s
+
+list_methods:
+        variables:
+                UNITTEST: "tests/test_list_methods.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout: 30s
+
+list_methods2:
+        variables:
+                UNITTEST: "tests/test_list_methods2.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout: 30s
+
+motion:
+        variables:
+                UNITTEST: "tests/test_motion.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout: 30s
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout: 30s
+
+grading:
+        variables:
+                UNITTEST: "grading/grader.py"
+        script:
+            #- export
+            - PYTHONPATH=. python3 $UNITTEST $GITLAB_USER_LOGIN $CI_PROJECT_NAMESPACE $CI_PROJECT_NAME $CI_COMMIT_SHORT_SHA $CI_COMMIT_TIMESTAMP $CI_PIPELINE_CREATED_AT $CI_COMMIT_AUTHOR
+        timeout: 120s
+
+
+webcat-upload:
+        variables:
+                WEBCATCOURSE: "CPSC 2500"
+                WEBCATTARGET: "lab02-s26"
+        script:
+                 - 'if [[ -z "$WCUSER" ]]; then'
+                 - '  echo "WCUSER value is not set";'
+                 - '  exit 1;'
+                 - 'else'
+                 - '  echo "$WCUSER" > login.txt;'
+                 - 'fi'
+                 - 'if [[ -z "$WCPASS" ]]; then'
+                 - '  echo "WCPASS value is not set";'
+                 - '  exit 1;'
+                 - 'else'
+                 - '  echo "$WCPASS" >> login.txt;'
+                 - 'fi'
+                 - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

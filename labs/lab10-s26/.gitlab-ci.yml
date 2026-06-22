@@ -1,0 +1,5 @@
+grading:
+        script:
+                - PYTHONPATH=. python3 grading/grader.py
+        timeout:
+              20s

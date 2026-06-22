@@ -1,0 +1,51 @@
+test_grades:
+        variables:
+                UNITTEST: "tests/test_grades.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+run_grades:
+        variables:
+                UNITTEST: "src/grades.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              30s
+
+grading:
+        variables:
+                UNITTEST: "grading/grader.py"
+        script:
+            - PYTHONPATH=. python3 $UNITTEST $GITLAB_USER_LOGIN $CI_PROJECT_NAMESPACE $CI_PROJECT_NAME $CI_COMMIT_SHORT_SHA $CI_COMMIT_TIMESTAMP $CI_PIPELINE_CREATED_AT $CI_COMMIT_AUTHOR
+        timeout:
+              40s
+
+webcat-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 2500"
+        WEBCATTARGET: "lab04-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

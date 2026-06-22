@@ -1,0 +1,124 @@
+barnyard:
+        variables:
+                UNITTEST: "test/test_barnyard.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+chicken:
+        variables:
+                UNITTEST: "test/test_chicken.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+cow:
+        variables:
+                UNITTEST: "test/test_cow.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+duck:
+        variables:
+                UNITTEST: "test/test_duck.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+farm_animal:
+        variables:
+                UNITTEST: "test/test_farm_animal.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+goat:
+        variables:
+                UNITTEST: "test/test_goat.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+hen:
+        variables:
+                UNITTEST: "test/test_hen.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+rooster:
+        variables:
+                UNITTEST: "test/test_rooster.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+ruminant:
+        variables:
+                UNITTEST: "test/test_ruminant.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+winged_anmial:
+        variables:
+                UNITTEST: "test/test_winged_animal.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+element_factory:
+        variables:
+                UNITTEST: "test/test_element_factory.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+pylint:
+        variables:
+                UNITTEST: "test/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+#grading:
+#        variables:
+#                UNITTEST: "grading/grader.py"
+#        script:
+#            #- export
+#            - PYTHONPATH=. python3 $UNITTEST $GITLAB_USER_LOGIN $CI_PROJECT_NAMESPACE $CI_PROJECT_NAME $CI_COMMIT_SHORT_SHA $CI_COMMIT_TIMESTAMP $CI_PIPELINE_CREATED_AT $CI_COMMIT_AUTHOR
+
+
+webcat-homework-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 250"
+        WEBCATTARGET: "w6-homework-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'cat login.txt'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

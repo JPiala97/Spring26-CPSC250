@@ -1,0 +1,43 @@
+homework_numpy_practice:
+        variables:
+                UNITTEST: "tests/test_homework_numpy.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                20s
+
+homework_game:
+        variables:
+                UNITTEST: "tests/test_homework_game.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                20s
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                20s
+
+webcat-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 250"
+        WEBCATTARGET: "w9-homework-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

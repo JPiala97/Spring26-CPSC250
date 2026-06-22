@@ -1,0 +1,89 @@
+small-data:
+        variables:
+                UNITTEST: "tests/test_small_data.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+csv-data:
+        variables:
+                UNITTEST: "tests/test_csv_data.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+hw:
+        variables:
+                UNITTEST: "tests/test_homework.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+hw-text-io:
+        variables:
+                UNITTEST: "tests/test_homework_file_io.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+                30s
+
+
+#grading:
+#        variables:
+#                UNITTEST: "grading/grader.py"
+#        script:
+#            #- export
+#            - PYTHONPATH=. python3 $UNITTEST $GITLAB_USER_LOGIN $CI_PROJECT_NAMESPACE $CI_PROJECT_NAME $CI_COMMIT_SHORT_SHA $CI_COMMIT_TIMESTAMP $CI_PIPELINE_CREATED_AT $CI_COMMIT_AUTHOR
+#
+
+webcat-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 250"
+        WEBCATTARGET: "w4-text-io-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '
+
+
+webcat-homework-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 250"
+        WEBCATTARGET: "w4-homework-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

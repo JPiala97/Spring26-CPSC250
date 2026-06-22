@@ -1,0 +1,44 @@
+
+recursion_practice:
+        variables:
+                UNITTEST: "test/test_recursion_practice.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+
+factorial:
+        variables:
+                UNITTEST: "test/test_factorial.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+
+fibonacci:
+        variables:
+                UNITTEST: "test/test_fibonacci.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+
+homework:
+        variables:
+                UNITTEST: "test/test_homework.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+
+webcat-upload:
+    variables:
+        WEBCATCOURSE: "CPSC 250"
+        WEBCATTARGET: "w13-recursion-s26"
+    script:
+        - 'if [[ -z "$WCUSER" ]]; then'
+        - '  echo "WCUSER value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCUSER" > login.txt;'
+        - 'fi'
+        - 'if [[ -z "$WCPASS" ]]; then'
+        - '  echo "WCPASS value is not set";'
+        - '  exit 1;'
+        - 'else'
+        - '  echo "$WCPASS" >> login.txt;'
+        - 'fi'
+        - 'echo "using WebCat login credentials:"'
+        - 'python3 webcat-submitter.py "$WEBCATCOURSE/$WEBCATTARGET" '

@@ -1,0 +1,10 @@
+# name,score
+Alice,90
+Bob,not_a_number
+Charlie,85
+
+# comment line
+Diana,100
+Evan,72
+,50
+Frank,88

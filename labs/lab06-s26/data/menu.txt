@@ -1,0 +1,18 @@
+# ChatGPT assisted with data generation
+# Named pizzas: name;small,medium,large prices in $;sauce;toppings
+Margherita;12,14,16;tomato;mozzarella,basil
+Pepperoni;12,14,16;tomato;mozzarella,pepperoni
+BBQ Chicken;13,15,17;bbq;mozzarella,chicken,red onion,cilantro
+Hawaiian;13,15,17;tomato;mozzarella,ham,pineapple
+Veggie Delight;13,15,17;tomato;mozzarella,mushroom,green pepper,onion,olive
+Meat Lovers;14,16,18;tomato;mozzarella,pepperoni,sausage,ham,bacon
+White Pizza;13,15,17;alfredo;mozzarella,ricotta,garlic,spinach
+Buffalo Chicken;13,15,17;buffalo;mozzarella,chicken,red onion,ranch drizzle
+Supreme;14,16,18;tomato;mozzarella,pepperoni,sausage,onion,green pepper,mushroom,olive
+Four Cheese;13,15,17;tomato;mozzarella,parmesan,ricotta,cheddar
+Pesto Veggie;13,15,17;pesto;mozzarella,tomato,spinach,artichoke
+
+# Build Your Own (BYO) – base prices plus available sauces; and toppings @ $2 per topping
+BYO;10,12,14;tomato, alfredo, pesto;pepperoni,sausage,ham,bacon,mushroom,onion,green pepper,olive,spinach,pineapple
+
+

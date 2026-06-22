@@ -1,0 +1,32 @@
+test_pizza_shop:
+        variables:
+                UNITTEST: "tests/test_pizza_shop.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+run_pizza_shop:
+        variables:
+                UNITTEST: "src/pizza_shop.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              20s
+
+pylint:
+        variables:
+                UNITTEST: "tests/test_pylint.py"
+        script:
+                - PYTHONPATH=. python3 $UNITTEST
+        timeout:
+              30s
+
+grading:
+        variables:
+                UNITTEST: "grading/grader.py"
+        script:
+            - PYTHONPATH=. python3 $UNITTEST $GITLAB_USER_LOGIN $CI_PROJECT_NAMESPACE $CI_PROJECT_NAME $CI_COMMIT_SHORT_SHA $CI_COMMIT_TIMESTAMP $CI_PIPELINE_CREATED_AT $CI_COMMIT_AUTHOR
+        timeout:
+              40s
+
